@@ -74,7 +74,7 @@
             ++ pkgs.lib.optionals (type != "netboot") [
               ./secrets/agenix.nix
               ({ config, agenix, ... }: {
-                users.users.Silverdev2482.hashedPasswordFile = config.age.secrets.user-password.path;
+#                users.users.Silverdev2482.hashedPasswordFile = config.age.secrets.user-password.path;
               })
             ]
             ++ pkgs.lib.optionals (type == "workstation") [

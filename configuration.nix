@@ -22,6 +22,7 @@
     ];
     kernelPackages = pkgs.linuxPackages_latest;
     initrd = {
+      kernelModules = [ "uhid" "uinput" ];
       systemd = {
         emergencyAccess = true;
       };
@@ -46,7 +47,10 @@
     sudo.wheelNeedsPassword = false;
   };
 
-  hardware.infiniband.enable = true;
+  hardware = {
+    uinput.enable = true;
+    infiniband.enable = true;
+  };
 
   services = {
     openssh = {
@@ -78,7 +82,7 @@
 
   nix = {
     settings = {
-      extra-sandbox-paths = [ "/var/cache/ccache" ];
+      extra-sandbox-paths = [ config.programs.ccache.cacheDir ];
       trusted-users = [
         "root"
         "Silverdev2482"

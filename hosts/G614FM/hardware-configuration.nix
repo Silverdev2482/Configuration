@@ -14,11 +14,15 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "UUID=84d59812-76c9-4b34-9fb6-6e12b0f21218";
+    let
+      uuid = "84d59812-76c9-4b34-9fb6-6e12b0f21218";
+    in
+    { device = "UUID=${uuid}";
       fsType = "bcachefs";
+      options = [ "x-systemd.wants=bcachefs-wait-devices@${uuid}.service" ];
     };
 
-  fileSystems."/efi" =
+  fileSystems."/boot" =
     { device = "/dev/disk/by-uuid/3087-01DB";
       fsType = "vfat";
       options = [ "fmask=0022" "dmask=0022" ];

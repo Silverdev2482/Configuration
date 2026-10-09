@@ -208,7 +208,6 @@
     opentrack
     aitrack
 
-    chatty
     pkgsi686Linux.gperftools
 
   ];

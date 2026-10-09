@@ -13,7 +13,7 @@ rec {
   };
 
   router = {
-    v4PublicAddress = "208.107.235.245";
+    v4PublicAddress = "208.107.54.146";
 
     PDAddress = switch.PDPrefix + "::1";
     PDSpace = switch.PDPrefix + "::/61";

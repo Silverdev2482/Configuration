@@ -161,16 +161,17 @@
 
         test      IN      AAAA    ::1
 
-        Router-Server.hosts IN CNAME @
-        insecure-infrastructure  IN CNAME @
-        qbittorrent-public.services  IN CNAME @
-        qbittorrent-private.services  IN CNAME @
-        jellyfin.services  IN CNAME @
-        kiwix.services  IN CNAME @
-        home-assistant.services  IN CNAME @
-        harmonia.services  IN CNAME @
-        frigate.services  IN CNAME @
-        otbr.services  IN CNAME @
+        Router-Server.hosts IN      A       ${addresses.switch.v4Address}
+        Router-server.hosts IN      AAAA    ${addresses.router.ULAAddress}
+        insecure-infrastructure  IN CNAME Router-server.hosts
+        qbittorrent-public.services  IN CNAME Router-server.hosts
+        qbittorrent-private.services  IN CNAME Router-server.hosts
+        jellyfin.services  IN CNAME Router-server.hosts
+        kiwix.services  IN CNAME Router-server.hosts
+        home-assistant.services  IN CNAME Router-server.hosts
+        harmonia.services  IN CNAME Router-server.hosts
+        frigate.services  IN CNAME Router-server.hosts
+        otbr.services  IN CNAME Router-server.hosts
       '';
     };
 #    "bind/zones/hosts.kf0nlr.radio.internal.zone" = {

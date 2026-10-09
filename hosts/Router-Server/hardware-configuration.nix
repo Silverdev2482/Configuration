@@ -25,12 +25,14 @@
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
-  fileSystems."/" = {
-    device = "UUID=45d68ff9-93cc-49f5-b2c4-0fc19324d196";
-    fsType = "bcachefs";
-#    options = [ "x-systemd.wants=bcachefs-wait-devices@45d68ff9-93cc-49f5-b2c4-0fc19324d196.service" ];
-  };
-
+  fileSystems."/" =
+    let
+      uuid = "45d68ff9-93cc-49f5-b2c4-0fc19324d196";
+    in
+    { device = "UUID=${uuid}";
+      fsType = "bcachefs";
+      options = [ "x-systemd.wants=bcachefs-wait-devices@${uuid}.service" ];
+    };
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/12CE-A600";
     fsType = "vfat";

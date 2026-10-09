@@ -6,7 +6,6 @@
 
 {
   boot = {
-    extraModprobeConfig = "options thinkpad_acpi fan_control=1";
 #    loader.efi.efiSysMountPoint = "/efi/EFI/";
     loader.limine = {
       extraEntries = ''
@@ -17,10 +16,26 @@
     };
   };
 
-#  time.timeZone = lib.mkForce "US/Mountain";
+#  time.timeZone = lib.mkForce "US/Pacific";
 
+  hardware = {
+    nvidia = {
+      open = true;
+      modesetting.enable = true;
+      prime = {
+        offload = {
+          enable = true;
+          enableOffloadCmd = true;
+        };
+        amdgpuBusId = "PCI:105@0:0:0";
+        nvidiaBusId = "PCI:0@1:0:0";
+      };
+    };
+  };
 
   services = {
+    xserver.videoDrivers = [ "amdgpu" "nvidia" ];
+    asusd.enable = true;
     desktopManager.plasma6.enable = true;
     geoclue2 = {
       enable = true;
@@ -38,7 +53,7 @@
   fileSystems."/home/Silverdev2482/Mount/Router-Server" = {
     device = "//10.48.0.1/shares/";
     fsType = "cifs";
-    options = [ "gid=100,uid=1000,credentials=/home/Silverdev2482/.config/smb-secrets,x-systemd.automount,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,user,users" ];
+    options = [ "gid=100,uid=1003,credentials=/home/Silverdev2482/.config/smb-secrets,x-systemd.automount,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s,user,users" ];
   };
 
 

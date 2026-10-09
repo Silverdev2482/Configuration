@@ -167,7 +167,7 @@ in
 
     # Desktop appplicatons
 
-    kdePackages.dolphin
+    kdePackages.merkuro
     filezilla
     firefox
     qalculate-gtk
@@ -178,6 +178,7 @@ in
     freecad
     gimp
     prusa-slicer
+    orca-slicer
     element-desktop
     zoom-us
 
