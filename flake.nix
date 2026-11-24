@@ -71,7 +71,7 @@
               inputs.nix-minecraft.nixosModules.minecraft-servers
               { networking.hostName = hostname; }
             ]
-            ++ pkgs.lib.optionals (type != "netboot") [
+            ++ pkgs.lib.optionals (!(builtins.elem type [ "netboot" "iso" ])) [
               ./secrets/agenix.nix
               ({ config, agenix, ... }: {
 #                users.users.Silverdev2482.hashedPasswordFile = config.age.secrets.user-password.path;
@@ -93,8 +93,8 @@
                 };
               }
             ]
-            ++ pkgs.lib.optionals (type == "netboot") [
-              "${nixpkgs}/nixos/modules/installer/netboot/netboot.nix"
+            ++ pkgs.lib.optionals (type != "live") [
+              ./modules/live
             ]
             ++ modules;
         };
@@ -112,13 +112,28 @@
           Router-Server = { type = "server"; };
           VPN-VPS = { type = "server"; };
           Netboot = {
-            type = "netboot";
+            type = "live";
+            modules = [
+              "${nixpkgs}/nixos/modules/installer/netboot/netboot.nix"
+            ];
+          };
+          ISO = {
+            type = "live"; 
+            modules = [
+              "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
+              {
+                boot.kernelParams = [
+                  "console=tty1"
+                  "console=ttyS1,115200n8"
+                ];
+              }
+            ];
           };
         };
-    
+
       Netboot =
         let
-          sys = (mkHost { hostname = "Netboot"; type = "netboot"; }).config.system.build;
+          sys = self.nixosConfigurations.Netboot.config.system.build;
         in
         pkgs.symlinkJoin {
           name = "Netboot";
@@ -128,5 +143,6 @@
             sys.netbootIpxeScript
           ];
         };
+      ISO = self.nixosConfigurations.ISO.config.system.build.isoImage;
     };
 }

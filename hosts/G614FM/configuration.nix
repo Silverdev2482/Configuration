@@ -11,7 +11,7 @@
       extraEntries = ''
         /Windows 11
           protocol: efi
-          path: uuid(f863546e-c630-46ac-a00b-ae74c5360c3c):/EFI/Microsoft/Boot/bootmgfw.efi
+          path: uuid(b4075bf7-6ab7-42d4-82f1-7eab8665ae5e):/EFI/Microsoft/Boot/bootmgfw.efi
       '';
     };
   };

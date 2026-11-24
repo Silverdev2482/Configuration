@@ -239,9 +239,9 @@ in
   networking = {
     vswitches = {
       ovs = {
-        extraOvsctlCmds = ''
-          set Bridge ovs rstp_enable=true other_config:rstp-priority=8192
-        '';
+#        extraOvsctlCmds = ''
+#          set Bridge ovs rstp_enable=true other_config:rstp-priority=8192
+#        '';
         interfaces = {
           switch = {
             type = "internal";

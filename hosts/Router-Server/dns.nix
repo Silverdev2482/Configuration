@@ -67,7 +67,7 @@
           {
             name = "dhcp-ddns-key";
             algorithm = "HMAC-SHA256";
-            secret = "KEA-DHCP-DDNS-KEY-PLACEHOLDER";
+            secret-file = config.age.secrets.kea-dhcp-ddns-key.path;
           }
         ];
         forward-ddns = {
@@ -110,20 +110,20 @@
     };
   };
 
-  systemd = {
-    services = {
-      kea-dhcp-ddns-server = {
-        serviceConfig.ExecStartPre = pkgs.writeShellScript "kea-ddns-prestart" ''
-          secret=$(cat ${config.age.secrets.kea-dhcp-ddns-key.path})
-          sed "s|KEA-DHCP-DDNS-KEY-PLACEHOLDER|$secret|" /etc/kea/dhcp-ddns.conf > /run/kea/dhcp-ddns.conf
-        '';
-        serviceConfig = {
-          ExecStart = lib.mkForce "${pkgs.kea}/bin/kea-dhcp-ddns -c /run/kea/dhcp-ddns.conf";
-          ExecStopPost = "${pkgs.coreutils}/bin/rm -f /run/kea/dhcp-ddns.conf";
-        };
-      };
-    };
-  };
+#  systemd = {
+#    services = {
+#      kea-dhcp-ddns-server = {
+#        serviceConfig.ExecStartPre = pkgs.writeShellScript "kea-ddns-prestart" ''
+#          secret=$(cat ${config.age.secrets.kea-dhcp-ddns-key.path})
+#          sed "s|KEA-DHCP-DDNS-KEY-PLACEHOLDER|$secret|" /etc/kea/dhcp-ddns.conf > /run/kea/dhcp-ddns.conf
+#        '';
+#        serviceConfig = {
+#          ExecStart = lib.mkForce "${pkgs.kea}/bin/kea-dhcp-ddns -c /run/kea/dhcp-ddns.conf";
+#          ExecStopPost = "${pkgs.coreutils}/bin/rm -f /run/kea/dhcp-ddns.conf";
+#        };
+#      };
+#    };
+#  };
 
   system.activationScripts.bind-zones.text = ''
     mkdir -p /etc/bind

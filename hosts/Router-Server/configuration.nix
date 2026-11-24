@@ -83,7 +83,7 @@
 
   services = {
     frigate = {
-      enable = true;
+      enable = false;
       hostname = "frigate.services.kf0nlr.radio";
       checkConfig = false;
       settings = {
@@ -121,7 +121,7 @@
       };
     };
     go2rtc = {
-      enable = true;
+      enable = false;
       settings = {
       networking.ipv6.enable = true;
       rtsp.listen = "[::]:8554";

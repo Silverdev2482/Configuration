@@ -42,6 +42,12 @@
               "switch"
             ];
           };
+          dhcp-ddns = {
+            enable-updates = true;
+            server-ip = "::1";
+          };
+          ddns-qualifying-suffix = "hosts.kf0nlr.radio.";
+          ddns-conflict-resolution-mode = "check-exists-with-dhcid";
           client-classes = [
             {
               name = "iPXE";
@@ -213,6 +219,7 @@
             server-ip = "::1";
           };
           ddns-qualifying-suffix = "hosts.kf0nlr.radio.";
+          ddns-conflict-resolution-mode = "check-exists-with-dhcid";
           option-data = [
             {
               code = 23;
